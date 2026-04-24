@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E&IT research and outsourcing — Разработка Финтех-Решений</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D1B3E;
+  --navy-mid:#1A2E5A;
+  --gold:#C9A84C;
+  --gold-light:#E8CC7A;
+  --gold-pale:#F7F0DC;
+  --cream:#FAFAF7;
+  --white:#FFFFFF;
+  --gray-100:#F4F4F0;
+  --gray-200:#E8E8E2;
+  --gray-400:#9E9E96;
+  --gray-600:#5E5E58;
+  --text-primary:#0D1B3E;
+  --text-secondary:#5E5E58;
+  --radius-sm:6px;
+  --radius-md:12px;
+  --radius-lg:20px;
+}
+body{font-family:'Inter',sans-serif;color:var(--text-primary);background:var(--cream);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(250,250,247,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--gray-200);
+  padding:0 60px;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+  width:38px;height:38px;
+  background:var(--navy);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{width:22px;height:22px}
+.logo-name{font-size:18px;font-weight:700;color:var(--navy);letter-spacing:-0.3px}
+.logo-name span{color:var(--gold)}
+nav ul{display:flex;gap:8px;list-style:none;align-items:center}
+nav ul li a{
+  font-size:14px;font-weight:500;color:var(--gray-600);
+  text-decoration:none;padding:8px 14px;border-radius:var(--radius-sm);
+  transition:color .2s,background .2s;
+}
+nav ul li a:hover{color:var(--navy);background:var(--gray-100)}
+.btn-nav{
+  background:var(--navy);color:var(--white)!important;
+  padding:10px 22px!important;border-radius:var(--radius-sm)!important;
+  font-weight:600!important;transition:background .2s!important;
+}
+.btn-nav:hover{background:var(--navy-mid)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:72px;
+  background:var(--navy);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.06) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(201,168,76,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;padding:80px 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);
+  color:var(--gold-light);font-size:12px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;
+  padding:6px 14px;border-radius:20px;margin-bottom:28px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%}
+.hero h1{
+  font-size:52px;font-weight:800;line-height:1.1;
+  color:var(--white);letter-spacing:-1.5px;margin-bottom:24px;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{
+  font-size:18px;color:rgba(255,255,255,0.6);
+  line-height:1.6;margin-bottom:40px;font-weight:400;
+}
+.hero-actions{display:flex;gap:16px;align-items:center;margin-bottom:60px}
+.btn-primary{
+  background:var(--gold);color:var(--navy);
+  font-size:15px;font-weight:700;
+  padding:16px 32px;border-radius:var(--radius-sm);
+  border:none;cursor:pointer;transition:background .2s,transform .15s;
+  text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;color:rgba(255,255,255,0.8);
+  font-size:15px;font-weight:500;
+  padding:16px 28px;border-radius:var(--radius-sm);
+  border:1px solid rgba(255,255,255,0.2);
+  cursor:pointer;transition:border-color .2s,color .2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);color:var(--white)}
+.hero-stats{display:flex;gap:40px}
+.stat{border-left:2px solid rgba(201,168,76,0.4);padding-left:20px}
+.stat-num{font-size:28px;font-weight:800;color:var(--white);line-height:1}
+.stat-num span{color:var(--gold)}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px}
+
+/* Hero visual */
+.hero-visual{position:relative}
+.hero-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);
+  padding:32px;position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,0.08) 0%,transparent 60%);
+}
+.hc-label{
+  font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+}
+.hc-title{font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px;line-height:1.3}
+.hc-sub{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:24px}
+.hc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc-metric{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);
+  border-radius:var(--radius-md);padding:16px;
+}
+.hc-metric-val{font-size:22px;font-weight:800;color:var(--white)}
+.hc-metric-val.up{color:#4CAF50}
+.hc-metric-val.gold{color:var(--gold)}
+.hc-metric-key{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px}
+.hc-divider{height:1px;background:rgba(255,255,255,0.08);margin:20px 0}
+.hc-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hc-progress-label{font-size:12px;color:rgba(255,255,255,0.5);width:100px;flex-shrink:0}
+.hc-bar-bg{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden}
+.hc-bar-fill{height:100%;border-radius:2px;background:var(--gold)}
+.hc-pct{font-size:12px;color:rgba(255,255,255,0.5);width:32px;text-align:right}
+.hero-floating{
+  position:absolute;top:-24px;right:-24px;
+  background:var(--gold);border-radius:var(--radius-md);
+  padding:14px 18px;
+}
+.hf-num{font-size:22px;font-weight:800;color:var(--navy)}
+.hf-label{font-size:11px;font-weight:600;color:rgba(13,27,62,0.65)}
+
+/* ── ABOUT ── */
+.about{
+  padding:120px 60px;
+  background:var(--white);
+}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.section-tag{
+  display:inline-block;
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--gold);border-bottom:2px solid var(--gold);
+  padding-bottom:4px;margin-bottom:20px;
+}
+.about h2{
+  font-size:42px;font-weight:800;line-height:1.15;
+  letter-spacing:-1px;margin-bottom:20px;color:var(--navy);
+}
+.about h2 em{font-style:normal;color:var(--gold)}
+.about-body{font-size:16px;line-height:1.75;color:var(--text-secondary);margin-bottom:16px}
+.about-body:last-of-type{margin-bottom:36px}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1.5px solid var(--navy);color:var(--navy);
+  font-size:14px;font-weight:600;
+  padding:14px 28px;border-radius:var(--radius-sm);
+  text-decoration:none;transition:background .2s,color .2s;
+  cursor:pointer;
+}
+.btn-outline:hover{background:var(--navy);color:var(--white)}
+.btn-outline svg{width:16px;height:16px;transition:transform .2s}
+.btn-outline:hover svg{transform:translateX(4px)}
+.about-visual{position:relative}
+.about-video{
+  background:var(--gray-100);
+  border-radius:var(--radius-lg);
+  aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--gray-200);overflow:hidden;position:relative;
+}
+.play-btn{
+  width:64px;height:64px;background:var(--navy);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .2s,transform .15s;
+  box-shadow:0 8px 32px rgba(13,27,62,0.25);
+}
+.play-btn:hover{background:var(--gold);transform:scale(1.08)}
+.play-btn svg{width:24px;height:24px;margin-left:3px}
+.about-badge{
+  position:absolute;bottom:24px;left:24px;
+  background:var(--white);border-radius:var(--radius-md);
+  padding:16px 20px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.12);
+  border:1px solid var(--gray-200);
+  display:flex;align-items:center;gap:14px;
+}
+.ab-icon{
+  width:40px;height:40px;background:var(--gold-pale);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.ab-num{font-size:20px;font-weight:800;color:var(--navy)}
+.ab-label{font-size:12px;color:var(--text-secondary)}
+
+/* ── SERVICES ── */
+.services{
+  padding:120px 60px;
+  background:var(--cream);
+}
+.services-inner{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:64px}
+.section-header h2{font-size:42px;font-weight:800;letter-spacing:-1px;color:var(--navy);margin-bottom:16px}
+.section-header p{font-size:17px;color:var(--text-secondary);max-width:560px;margin:0 auto;line-height:1.6}
+.services-grid{display:grid;gap:0}
+.svc-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--gray-200);
+  transition:background .2s;
+}
+.svc-row:last-child{border-bottom:1px solid var(--gray-200)}
+.svc-row:hover{background:var(--white)}
+.svc-text{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.svc-num{
+  font-size:12px;font-weight:700;color:var(--gold);
+  letter-spacing:1px;margin-bottom:16px;
+}
+.svc-icon{
+  width:48px;height:48px;background:var(--navy);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.svc-icon svg{width:24px;height:24px;stroke:var(--white)}
+.svc-title{font-size:24px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.3}
+.svc-body{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:20px}
+.svc-link{
+  font-size:14px;font-weight:600;color:var(--navy);
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  border-bottom:1.5px solid var(--gold);padding-bottom:2px;
+  transition:color .2s;
+}
+.svc-link:hover{color:var(--gold)}
+.svc-image{
+  background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;
+  min-height:320px;position:relative;overflow:hidden;
+  border-left:1px solid var(--gray-200);
+}
+.svc-image-inner{
+  width:120px;height:120px;border-radius:50%;
+  background:var(--navy);opacity:0.06;
+}
+.svc-icon-big{
+  position:absolute;width:80px;height:80px;
+  background:var(--navy);border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0.08;
+}
+.svc-icon-big svg{width:40px;height:40px;stroke:var(--white)}
+
+/* ── WHY US ── */
+.why{
+  padding:120px 60px;
+  background:var(--navy);
+}
+.why-inner{max-width:1200px;margin:0 auto}
+.why .section-tag{color:var(--gold)}
+.why h2{font-size:42px;font-weight:800;letter-spacing:-1px;color:var(--white);margin-bottom:16px}
+.why-sub{font-size:17px;color:rgba(255,255,255,0.5);margin-bottom:64px}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.why-card{
+  background:var(--navy);padding:40px 32px;
+  transition:background .2s;cursor:default;
+}
+.why-card:hover{background:var(--navy-mid)}
+.wc-icon{
+  width:52px;height:52px;border-radius:14px;
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+  background:rgba(201,168,76,0.08);
+}
+.wc-icon svg{width:26px;height:26px;stroke:var(--gold)}
+.wc-title{font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.3}
+.wc-body{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7}
+.why-cta{margin-top:56px;text-align:center}
+.why-cta .btn-primary{font-size:16px;padding:18px 44px}
+
+/* ── PROCESS ── */
+.process{
+  padding:120px 60px;
+  background:var(--white);
+}
+.process-inner{max-width:1200px;margin:0 auto}
+.process-steps{margin-top:64px;display:grid;gap:0}
+.step-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--gray-200);
+  min-height:280px;
+}
+.step-row:last-child{border-bottom:1px solid var(--gray-200)}
+.step-left{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.step-right{
+  background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;
+  border-left:1px solid var(--gray-200);
+  min-height:280px;position:relative;overflow:hidden;
+}
+.step-row:nth-child(even) .step-left{order:2}
+.step-row:nth-child(even) .step-right{order:1;border-left:none;border-right:1px solid var(--gray-200)}
+.step-num-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;
+  background:var(--gold-pale);border-radius:50%;
+  font-size:14px;font-weight:800;color:var(--navy);
+  margin-bottom:20px;
+}
+.step-title{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.3}
+.step-body{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:20px}
+.step-tag{
+  display:inline-block;background:var(--gray-100);
+  border-radius:4px;padding:4px 10px;
+  font-size:12px;font-weight:600;color:var(--navy);
+  letter-spacing:0.3px;
+}
+.step-visual-num{
+  font-size:120px;font-weight:900;
+  color:var(--navy);opacity:0.04;
+  letter-spacing:-8px;line-height:1;
+}
+
+/* ── TEAM ── */
+.team{
+  padding:120px 60px;
+  background:var(--cream);
+}
+.team-inner{max-width:1200px;margin:0 auto}
+.team-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;margin-top:64px;
+}
+.team-card{
+  background:var(--white);border-radius:var(--radius-lg);
+  border:1px solid var(--gray-200);overflow:hidden;
+  transition:transform .2s,box-shadow .2s;cursor:pointer;
+}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.08)}
+.tc-photo{
+  height:200px;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.tc-photo-circle{
+  width:80px;height:80px;border-radius:50%;background:var(--navy);opacity:0.08;
+}
+.tc-body{padding:20px}
+.tc-name{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.tc-role{font-size:13px;color:var(--text-secondary);margin-bottom:12px}
+.tc-bio{font-size:13px;color:var(--gray-400);line-height:1.6}
+
+/* ── FAQ ── */
+.faq{
+  padding:120px 60px;
+  background:var(--white);
+}
+.faq-inner{max-width:800px;margin:0 auto}
+.faq-list{margin-top:48px}
+.faq-item{border-bottom:1px solid var(--gray-200);overflow:hidden}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 0;cursor:pointer;
+  font-size:16px;font-weight:600;color:var(--navy);
+  transition:color .2s;
+  gap:16px;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{
+  width:28px;height:28px;border-radius:50%;
+  border:1.5px solid var(--gray-200);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:border-color .2s,background .2s,transform .3s;
+}
+.faq-item.open .faq-icon{
+  background:var(--navy);border-color:var(--navy);transform:rotate(45deg);
+}
+.faq-item.open .faq-icon svg{stroke:var(--white)}
+.faq-a{
+  font-size:15px;color:var(--text-secondary);
+  line-height:1.75;padding-bottom:24px;
+  display:none;
+}
+.faq-item.open .faq-a{display:block}
+
+/* ── CONTACT ── */
+.contact{
+  padding:120px 60px;
+  background:var(--navy);
+  position:relative;overflow:hidden;
+}
+.contact-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.05) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.contact-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact .section-tag{color:var(--gold)}
+.contact h2{font-size:42px;font-weight:800;letter-spacing:-1px;color:var(--white);margin-bottom:16px;line-height:1.2}
+.contact-sub{font-size:17px;color:rgba(255,255,255,0.5);margin-bottom:48px;line-height:1.6}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.ci-row{
+  display:flex;align-items:center;gap:14px;
+  color:rgba(255,255,255,0.65);font-size:15px;
+}
+.ci-icon{
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ci-icon svg{width:18px;height:18px;stroke:var(--gold)}
+.contact-form{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);
+  padding:40px;
+}
+.form-row{margin-bottom:20px}
+.form-label{
+  display:block;font-size:12px;font-weight:600;
+  color:rgba(255,255,255,0.4);letter-spacing:0.5px;
+  margin-bottom:8px;text-transform:uppercase;
+}
+.form-input{
+  width:100%;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-sm);padding:14px 16px;
+  font-size:15px;color:var(--white);font-family:'Inter',sans-serif;
+  transition:border-color .2s;outline:none;
+}
+.form-input::placeholder{color:rgba(255,255,255,0.25)}
+.form-input:focus{border-color:rgba(201,168,76,0.5)}
+.form-input.textarea{resize:vertical;min-height:100px}
+.form-submit{
+  width:100%;background:var(--gold);color:var(--navy);
+  font-size:15px;font-weight:700;
+  padding:16px;border-radius:var(--radius-sm);
+  border:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+  margin-top:8px;font-family:'Inter',sans-serif;
+}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* ── PARTNERS ── */
+.partners{
+  padding:80px 60px;
+  background:var(--cream);
+  border-top:1px solid var(--gray-200);
+}
+.partners-inner{max-width:1200px;margin:0 auto}
+.partners-label{
+  text-align:center;font-size:13px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--gray-400);margin-bottom:40px;
+}
+.partners-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:60px;flex-wrap:wrap;
+}
+.partner-logo{
+  width:110px;height:44px;
+  background:var(--gray-200);border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--gray-400);
+  letter-spacing:0.3px;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);
+  padding:48px 60px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+}
+.footer-logo .logo-name{color:var(--white)}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.3)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{
+  font-size:13px;color:rgba(255,255,255,0.4);
+  text-decoration:none;transition:color .2s;
+}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── BURGER MENU ── */
+.burger{
+  display:none;
+  flex-direction:column;justify-content:center;align-items:center;
+  width:44px;height:44px;cursor:pointer;gap:5px;
+  background:none;border:none;padding:4px;
+  -webkit-tap-highlight-color:transparent;
+}
+.burger span{
+  display:block;width:22px;height:2px;
+  background:var(--navy);border-radius:2px;
+  transition:transform .3s,opacity .3s;
+}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile nav drawer */
+.nav-drawer{
+  display:none;
+  position:fixed;top:64px;left:0;right:0;bottom:0;z-index:99;
+  background:rgba(250,250,247,0.98);
+  backdrop-filter:blur(16px);
+  flex-direction:column;
+  padding:24px 24px 40px;
+  overflow-y:auto;
+  transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.nav-drawer.open{transform:translateX(0)}
+.nav-drawer ul{
+  list-style:none;display:flex;flex-direction:column;gap:4px;
+  flex:1;
+}
+.nav-drawer ul li a{
+  display:block;font-size:18px;font-weight:600;color:var(--navy);
+  text-decoration:none;padding:16px 0;
+  border-bottom:1px solid var(--gray-200);
+  transition:color .2s;
+}
+.nav-drawer ul li:last-child a{border-bottom:none}
+.nav-drawer ul li a:active{color:var(--gold)}
+.nav-drawer .drawer-cta{
+  margin-top:24px;
+}
+.nav-drawer .drawer-cta a{
+  display:block;text-align:center;
+  background:var(--navy);color:var(--white);
+  font-size:16px;font-weight:700;
+  padding:18px;border-radius:var(--radius-sm);
+  text-decoration:none;
+}
+
+/* ── RESPONSIVE BREAKPOINTS ── */
+
+/* Tablet: 768–1024px */
+@media(max-width:1024px){
+  nav{padding:0 32px}
+  .hero-inner{padding:60px 32px;gap:40px}
+  .hero h1{font-size:40px}
+  .hero-sub{font-size:16px}
+  .about{padding:80px 32px}
+  .about-inner{gap:48px}
+  .about h2{font-size:34px}
+  .services{padding:80px 32px}
+  .section-header h2{font-size:34px}
+  .svc-text{padding:32px}
+  .why{padding:80px 32px}
+  .why h2{font-size:34px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .process{padding:80px 32px}
+  .step-left{padding:32px}
+  .team{padding:80px 32px}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .faq{padding:80px 32px}
+  .contact{padding:80px 32px}
+  .contact h2{font-size:34px}
+  .partners{padding:60px 32px}
+  footer{padding:40px 32px}
+}
+
+/* Mobile: ≤767px */
+@media(max-width:767px){
+  /* Nav */
+  nav{
+    padding:0 20px;
+    height:64px;
+  }
+  nav ul{display:none}
+  .burger{display:flex}
+  .nav-drawer{display:flex}
+
+  /* Hero */
+  .hero{min-height:100svh;padding-top:64px;align-items:flex-start}
+  .hero-inner{
+    grid-template-columns:1fr;
+    padding:40px 20px 56px;
+    gap:40px;
+  }
+  .hero h1{font-size:32px;letter-spacing:-0.8px;margin-bottom:16px}
+  .hero-sub{font-size:15px;margin-bottom:28px}
+  .hero-actions{
+    flex-direction:column;align-items:stretch;
+    margin-bottom:40px;gap:12px;
+  }
+  .btn-primary,.btn-ghost{
+    text-align:center;justify-content:center;
+    padding:16px;font-size:15px;
+  }
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .stat-num{font-size:24px}
+  .hero-floating{top:-12px;right:-12px;padding:10px 14px}
+  .hf-num{font-size:17px}
+  .hf-label{font-size:10px}
+  .hero-card{padding:20px}
+  .hc-metrics{grid-template-columns:1fr 1fr;gap:8px}
+  .hc-metric{padding:12px}
+  .hc-metric-val{font-size:18px}
+
+  /* About */
+  .about{padding:64px 20px}
+  .about-inner{grid-template-columns:1fr;gap:36px}
+  .about h2{font-size:28px;letter-spacing:-0.5px}
+  .about-body{font-size:15px}
+  .about-video{aspect-ratio:16/9}
+  .btn-outline{width:100%;justify-content:center}
+
+  /* Services */
+  .services{padding:64px 20px}
+  .section-header{margin-bottom:40px}
+  .section-header h2{font-size:28px;letter-spacing:-0.5px}
+  .section-header p{font-size:15px}
+  .svc-row{
+    grid-template-columns:1fr;
+    border-top:1px solid var(--gray-200);
+  }
+  /* Always show text first, hide decorative image on mobile */
+  .svc-row .svc-image{display:none}
+  .svc-row:nth-child(even) .svc-text{order:unset}
+  .svc-row:nth-child(even) .svc-image{order:unset}
+  .svc-text{padding:28px 20px}
+  .svc-title{font-size:20px}
+  .svc-body{font-size:14px}
+
+  /* Why us */
+  .why{padding:64px 20px}
+  .why h2{font-size:28px;letter-spacing:-0.5px}
+  .why-sub{font-size:15px;margin-bottom:36px}
+  .why-grid{
+    grid-template-columns:1fr;
+    gap:0;
+    background:none;
+  }
+  .why-card{
+    padding:24px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+  }
+  .why-card:last-child{border-bottom:none}
+  .wc-icon{width:44px;height:44px;margin-bottom:16px}
+  .wc-title{font-size:16px}
+  .why-cta .btn-primary{
+    display:block;text-align:center;
+    padding:16px;font-size:15px;
+  }
+
+  /* Process */
+  .process{padding:64px 20px}
+  .process-steps{margin-top:40px}
+  .step-row{
+    grid-template-columns:1fr;
+    min-height:auto;
+    border-top:1px solid var(--gray-200);
+  }
+  .step-right{display:none}
+  .step-row:nth-child(even) .step-left{order:unset}
+  .step-row:nth-child(even) .step-right{order:unset}
+  .step-left{padding:28px 20px}
+  .step-title{font-size:19px}
+  .step-body{font-size:14px}
+  /* Show step number as inline badge left of title */
+  .step-num-badge{
+    width:32px;height:32px;font-size:13px;
+    margin-bottom:14px;
+  }
+
+  /* Team */
+  .team{padding:64px 20px}
+  .team-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;margin-top:36px;
+  }
+  .tc-photo{height:160px}
+  .tc-name{font-size:14px}
+  .tc-role{font-size:12px;margin-bottom:8px}
+  .tc-bio{font-size:12px}
+  .tc-body{padding:14px}
+
+  /* FAQ */
+  .faq{padding:64px 20px}
+  .faq-list{margin-top:32px}
+  .faq-q{
+    font-size:15px;padding:20px 0;
+    /* Ensure big enough tap target */
+    min-height:56px;
+  }
+  .faq-a{font-size:14px;padding-bottom:20px}
+
+  /* Contact */
+  .contact{padding:64px 20px}
+  .contact-grid{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+  .contact h2{font-size:28px;letter-spacing:-0.5px}
+  .contact-sub{font-size:15px;margin-bottom:32px}
+  .ci-row{font-size:14px}
+  .contact-form{padding:24px 20px}
+  .form-input{font-size:16px;/* prevent iOS zoom */}
+
+  /* Partners */
+  .partners{padding:48px 20px}
+  .partners-row{gap:20px}
+  .partner-logo{width:90px;height:38px;font-size:12px}
+
+  /* Footer */
+  footer{padding:36px 20px}
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:24px;
+  }
+  .footer-links{flex-direction:column;gap:12px}
+
+  /* Section tags spacing */
+  .section-tag{margin-bottom:12px}
+
+  /* Floating hero badge clip fix */
+  .hero-visual{overflow:visible}
+}
+
+/* Small phones: ≤380px */
+@media(max-width:380px){
+  .hero h1{font-size:28px}
+  .team-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <svg height="36" viewBox="0 0 210 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- E&IT bold serif -->
+      <text x="0" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#0D1B3E">E</text>
+      <text x="20" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#0D1B3E">&amp;</text>
+      <text x="46" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#0D1B3E">I</text>
+      <!-- gear on I dot -->
+      <g transform="translate(52,7)">
+        <circle cx="0" cy="0" r="4.2" fill="none" stroke="#0D1B3E" stroke-width="1.1"/>
+        <circle cx="0" cy="0" r="1.8" fill="#0D1B3E"/>
+        <line x1="0" y1="-4.2" x2="0" y2="-6" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="0" y1="4.2" x2="0" y2="6" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="-4.2" y1="0" x2="-6" y2="0" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="4.2" y1="0" x2="6" y2="0" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="-3" y1="-3" x2="-4.2" y2="-4.2" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="3" y1="3" x2="4.2" y2="4.2" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="3" y1="-3" x2="4.2" y2="-4.2" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="-3" y1="3" x2="-4.2" y2="4.2" stroke="#0D1B3E" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      <text x="59" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#0D1B3E">T</text>
+      <!-- "research and" small top right -->
+      <text x="82" y="15" font-family="Georgia,serif" font-size="10.5" fill="#0D1B3E">research and</text>
+      <!-- outsourcing: O = gear, rest green -->
+      <g transform="translate(86,25)">
+        <circle cx="0" cy="-4" r="4.5" fill="none" stroke="#2d7a2d" stroke-width="1.2"/>
+        <circle cx="0" cy="-4" r="1.9" fill="#2d7a2d"/>
+        <line x1="0" y1="-8.5" x2="0" y2="-10.5" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="0" y1="0.5" x2="0" y2="2.5" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="-4.5" y1="-4" x2="-6.5" y2="-4" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="4.5" y1="-4" x2="6.5" y2="-4" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="-3.2" y1="-7.2" x2="-4.5" y2="-8.5" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="3.2" y1="-0.8" x2="4.5" y2="0.5" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="3.2" y1="-7.2" x2="4.5" y2="-8.5" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="-3.2" y1="-0.8" x2="-4.5" y2="0.5" stroke="#2d7a2d" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <text x="97" y="26" font-family="Georgia,serif" font-size="10.5" fill="#2d7a2d">utsourcing</text>
+    </svg>
+  </div>
+  <ul>
+    <li><a href="#">Главная</a></li>
+    <li><a href="#">О компании</a></li>
+    <li><a href="#">Преимущества</a></li>
+    <li><a href="#">Проекты</a></li>
+    <li><a href="#">Услуги</a></li>
+    <li><a href="#">Этапы работ</a></li>
+    <li><a href="#" class="btn-nav">Консультация</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Меню" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <ul>
+    <li><a href="#" onclick="closeMenu()">Главная</a></li>
+    <li><a href="#" onclick="closeMenu()">О компании</a></li>
+    <li><a href="#" onclick="closeMenu()">Преимущества</a></li>
+    <li><a href="#" onclick="closeMenu()">Проекты</a></li>
+    <li><a href="#" onclick="closeMenu()">Услуги</a></li>
+    <li><a href="#" onclick="closeMenu()">Этапы работ</a></li>
+  </ul>
+  <div class="drawer-cta">
+    <a href="#" onclick="closeMenu()">Получить консультацию</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">Финтех-разработка</div>
+      <h1>Разработка<br><em>финтех-решений</em><br>и интеграция<br>сложных систем</h1>
+      <p class="hero-sub">Помогаем банкам и финансовым организациям ускорять процессы и снижать издержки с помощью современных IT-инструментов</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Получить консультацию</a>
+        <a href="#" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5L10.5 8L6.5 10.5V5.5Z" fill="currentColor"/></svg>
+          Смотреть видео
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">50<span>+</span></div>
+          <div class="stat-label">Реализованных проектов</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8<span>+</span></div>
+          <div class="stat-label">Лет на рынке</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Удержание клиентов</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-floating">
+        <div class="hf-num">ISO</div>
+        <div class="hf-label">20022 Certified</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-label">Dashboard — Live Overview</div>
+        <div class="hc-title">Финтех-платформа</div>
+        <div class="hc-sub">Интеграция платёжных систем</div>
+        <div class="hc-metrics">
+          <div class="hc-metric">
+            <div class="hc-metric-val up">↑ 34%</div>
+            <div class="hc-metric-key">Скорость транзакций</div>
+          </div>
+          <div class="hc-metric">
+            <div class="hc-metric-val gold">₸ 2.4B</div>
+            <div class="hc-metric-key">Обработано за месяц</div>
+          </div>
+          <div class="hc-metric">
+            <div class="hc-metric-val">99.97%</div>
+            <div class="hc-metric-key">Uptime системы</div>
+          </div>
+          <div class="hc-metric">
+            <div class="hc-metric-val up">↓ 28%</div>
+            <div class="hc-metric-key">Снижение издержек</div>
+          </div>
+        </div>
+        <div class="hc-divider"></div>
+        <div class="hc-progress-row">
+          <span class="hc-progress-label">SWIFT интеграция</span>
+          <div class="hc-bar-bg"><div class="hc-bar-fill" style="width:92%"></div></div>
+          <span class="hc-pct">92%</span>
+        </div>
+        <div class="hc-progress-row">
+          <span class="hc-progress-label">ISO 20022</span>
+          <div class="hc-bar-bg"><div class="hc-bar-fill" style="width:100%"></div></div>
+          <span class="hc-pct">100%</span>
+        </div>
+        <div class="hc-progress-row">
+          <span class="hc-progress-label">API шлюз</span>
+          <div class="hc-bar-bg"><div class="hc-bar-fill" style="width:78%"></div></div>
+          <span class="hc-pct">78%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-tag">О нас</div>
+      <h2>Мы — команда <em>экспертов</em> в цифровой трансформации бизнеса</h2>
+      <p class="about-body">Создаём технологичные, масштабируемые и безопасные решения для банков, финансовых организаций и корпоративного сектора. Работаем по международным стандартам ISO и SWIFT.</p>
+      <p class="about-body">Наша специализация — разработка финтех-решений, интеграция сложных информационных систем и автоматизация бизнес-процессов. Помогаем компаниям ускорять операции и снижать издержки.</p>
+      <a href="#" class="btn-outline">
+        Узнать больше
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="about-visual">
+      <div class="about-video">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M8 5l11 7-11 7V5z"/></svg>
+        </div>
+        <div class="about-badge">
+          <div class="ab-icon">🏆</div>
+          <div>
+            <div class="ab-num">50+</div>
+            <div class="ab-label">Успешных проектов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-inner">
+    <div class="section-header">
+      <div class="section-tag">Услуги</div>
+      <h2>Что мы разрабатываем</h2>
+      <p>Комплексные решения для финансового сектора — от платёжных систем до корпоративных порталов</p>
+    </div>
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="svc-row">
+        <div class="svc-text">
+          <div class="svc-num">01</div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <div class="svc-title">Финтех и платёжные решения</div>
+          <div class="svc-body">Разрабатываем и внедряем платёжные системы, решения для обработки финансовых сообщений и интеграции по стандарту ISO 20022. Взаимодействие со SWIFT и международной финансовой инфраструктурой.</div>
+          <a href="#" class="svc-link">Подробнее →</a>
+        </div>
+        <div class="svc-image">
+          <div class="svc-icon-big">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- Service 2 -->
+      <div class="svc-row">
+        <div class="svc-image">
+          <div class="svc-icon-big">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+        </div>
+        <div class="svc-text">
+          <div class="svc-num">02</div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <div class="svc-title">Интеграция и цифровая экосистема</div>
+          <div class="svc-body">Создаём API и сервисы обмена данными, интегрируем АБС, процессинговые системы и государственные сервисы. Надёжные решения на базе микросервисной архитектуры и ESB.</div>
+          <a href="#" class="svc-link">Подробнее →</a>
+        </div>
+      </div>
+      <!-- Service 3 -->
+      <div class="svc-row">
+        <div class="svc-text">
+          <div class="svc-num">03</div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="svc-title">Автоматизация бизнес-процессов</div>
+          <div class="svc-body">Автоматизируем BPM процессы, электронный документооборот и отчётность. Помогаем перейти от ручных операций к цифровым сценариям работы компании.</div>
+          <a href="#" class="svc-link">Подробнее →</a>
+        </div>
+        <div class="svc-image">
+          <div class="svc-icon-big">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- Service 4 -->
+      <div class="svc-row">
+        <div class="svc-image">
+          <div class="svc-icon-big">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+        </div>
+        <div class="svc-text">
+          <div class="svc-num">04</div>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="svc-title">Разработка корпоративных систем</div>
+          <div class="svc-body">Проектируем высоконагруженные веб-приложения, внутренние порталы и личные кабинеты. Обеспечиваем отказоустойчивость, масштабируемость и информационную безопасность.</div>
+          <a href="#" class="svc-link">Подробнее →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="section-tag">Преимущества</div>
+    <h2>Почему выбирают нас</h2>
+    <p class="why-sub">Мы не просто разрабатываем ПО — мы становимся технологическим партнёром для долгосрочного роста</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="wc-title">Глубокая экспертиза в финансовом секторе</div>
+        <div class="wc-body">8+ лет работы с банками, МФО и платёжными системами. Понимаем специфику и регуляторные требования отрасли.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="wc-title">Решения, ориентированные на результат бизнеса</div>
+        <div class="wc-body">Каждый проект оцениваем через призму KPI клиента. Гарантируем измеримый результат и ROI.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="wc-title">Полный цикл разработки — от аналитики до сопровождения</div>
+        <div class="wc-body">Discovery, дизайн, разработка, тестирование, внедрение и SLA поддержка. Один партнёр на всём пути.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="wc-title">Архитектурный подход и внимание к безопасности</div>
+        <div class="wc-body">Строим системы на масштабируемых паттернах. Соответствие требованиям ISO, PCI DSS и регулятора РК.</div>
+      </div>
+    </div>
+    <div class="why-cta">
+      <a href="#" class="btn-primary">Обсудить проект</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="section-header">
+      <div class="section-tag">Этапы работ</div>
+      <h2>Каким образом всё происходит</h2>
+      <p>Прозрачный и структурированный процесс от первого контакта до сопровождения</p>
+    </div>
+    <div class="process-steps">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num-badge">1</div>
+          <div class="step-title">Анализ и понимание задачи</div>
+          <div class="step-body">Первичное понимание задачи и клиента. Интервью с заказчиком, анализ текущей архитектуры (ESB, BPM, ODS), выявляется бизнес-проблема, оцениваются бюджет и сроки, определяются лица, принимающие решение (LPR).</div>
+          <span class="step-tag">Discovery Phase</span>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-num">01</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num-badge">2</div>
+          <div class="step-title">Проектирование решения (Solution Design)</div>
+          <div class="step-body">Формируется будущее решение: подготавливается концепция (Solution Concept), создаётся архитектурная схема, оцениваются трудозатраты. Дополнительно рассчитывается финансовая модель и разрабатывается roadmap.</div>
+          <span class="step-tag">Solution Design</span>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-num">02</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num-badge">3</div>
+          <div class="step-title">Согласование контракта</div>
+          <div class="step-body">Происходит согласование условий сотрудничества: переговоры по цене, корректировка технического задания, юридическая проверка и финансовые согласования. В финсекторе РК этот процесс может занимать больше времени.</div>
+          <span class="step-tag">Contracting</span>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-num">03</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num-badge">4</div>
+          <div class="step-title">Реализация и развитие (Delivery & Expansion)</div>
+          <div class="step-body">Полный цикл выполнения проекта: kick-off, детализация требований, разработка, тестирование (SIT/UAT) и ввод в эксплуатацию. Далее — поддержка (SLA), доработки, масштабирование и интеграция новых сервисов.</div>
+          <span class="step-tag">Delivery & SLA</span>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-num">04</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="team-inner">
+    <div class="section-header">
+      <div class="section-tag">Команда</div>
+      <h2>Команда профессионалов</h2>
+      <p>Каждый сотрудник был отобран для того, чтобы улучшать наш продукт и сервис</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="tc-photo"><div class="tc-photo-circle"></div></div>
+        <div class="tc-body">
+          <div class="tc-name">Имя Фамилия</div>
+          <div class="tc-role">Руководитель проектов</div>
+          <div class="tc-bio">Текст о спикере и кто он такой, чем он славится и чем будет заниматься на курсе</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="tc-photo"><div class="tc-photo-circle"></div></div>
+        <div class="tc-body">
+          <div class="tc-name">Имя Фамилия</div>
+          <div class="tc-role">Технический директор</div>
+          <div class="tc-bio">Текст о спикере и кто он такой, чем он славится и чем будет заниматься на курсе</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="tc-photo"><div class="tc-photo-circle"></div></div>
+        <div class="tc-body">
+          <div class="tc-name">Имя Фамилия</div>
+          <div class="tc-role">Архитектор решений</div>
+          <div class="tc-bio">Текст о спикере и кто он такой, чем он славится и чем будет заниматься на курсе</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="tc-photo"><div class="tc-photo-circle"></div></div>
+        <div class="tc-body">
+          <div class="tc-name">Имя Фамилия</div>
+          <div class="tc-role">Ведущий разработчик</div>
+          <div class="tc-bio">Текст о спикере и кто он такой, чем он славится и чем будет заниматься на курсе</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-header">
+      <div class="section-tag">FAQ</div>
+      <h2>Часто задаваемые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Сколько времени занимает проект?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="faq-a">Сроки зависят от сложности проекта. Discovery-фаза обычно занимает 2–4 недели. MVP — от 3 до 6 месяцев. Полномасштабные интеграционные проекты — от 6 до 18 месяцев. На этапе анализа мы готовим детальный план с вехами и контрольными точками.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Как формируется стоимость проекта?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="faq-a">Мы работаем по двум моделям: Fixed Price (фиксированная стоимость при чётком ТЗ) и Time & Material (почасовая ставка при гибких требованиях). После Discovery-фазы предоставляем коммерческое предложение с детальной сметой.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Что входит в коммерческое предложение?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="faq-a">В КП входят: архитектурная схема решения, перечень работ с оценкой трудозатратов, план проекта, смета по статьям, условия SLA и план поддержки после внедрения.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Вы работаете с текущими системами или только создаёте новые?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="faq-a">Работаем с обоими сценариями. Мы умеем интегрироваться в legacy-системы, проводить рефакторинг, строить новые сервисы рядом с существующими или разрабатывать полностью новые платформы с нуля.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Предоставляете ли вы поддержку после внедрения?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="faq-a">Да. Предлагаем SLA-пакеты с разными уровнями реагирования (24/7, 8×5). Включают мониторинг, обработку инцидентов, минорные доработки и регулярные отчёты о состоянии системы.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Можно ли начать с пилотного проекта?
+          <div class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="faq-a">Да, мы рекомендуем начать с пилота — это позволяет проверить нашу экспертизу, выстроить рабочий процесс и оценить результат до крупных инвестиций. Обычно пилот занимает 6–10 недель.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="partners-inner">
+    <div class="partners-label">Наши партнёры</div>
+    <div class="partners-row">
+      <div class="partner-logo">SWIFT</div>
+      <div class="partner-logo">ISO 20022</div>
+      <div class="partner-logo">FinTech KZ</div>
+      <div class="partner-logo">АФМ РК</div>
+      <div class="partner-logo">Нацбанк</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-tag">Контакты</div>
+        <h2>Не нашли ответа? Запишитесь на индивидуальную консультацию</h2>
+        <p class="contact-sub">Расскажите нам о вашей задаче — мы предложим оптимальное решение и свяжемся с вами в течение одного рабочего дня.</p>
+        <div class="contact-info">
+          <div class="ci-row">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg></div>
+            <div><div style="color:rgba(255,255,255,0.85);font-weight:500">8 707 300 9013</div><div style="font-size:13px;margin-top:2px">Пн–Пт, 9:00–18:00</div></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div style="color:rgba(255,255,255,0.85);font-weight:500">e.it.outsourcing@gmail.com</div><div style="font-size:13px;margin-top:2px">Ответим в течение 1 рабочего дня</div></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div style="color:rgba(255,255,255,0.85);font-weight:500">050005, г. Алматы</div><div style="font-size:13px;margin-top:2px">ул. Толе би, 286/8, офис 107</div></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+            <div><div style="color:rgba(255,255,255,0.85);font-weight:500">ТОО «E&amp;IT research and outsourcing»</div><div style="font-size:13px;margin-top:2px">БИН 191140022549</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <label class="form-label">Имя</label>
+          <input type="text" class="form-input" placeholder="Ваше имя">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Номер телефона</label>
+          <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Сообщение</label>
+          <textarea class="form-input textarea" placeholder="Опишите вашу задачу..."></textarea>
+        </div>
+        <button class="form-submit">Отправить заявку →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg height="36" viewBox="0 0 210 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#ffffff">E</text>
+        <text x="20" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#ffffff">&amp;</text>
+        <text x="46" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#ffffff">I</text>
+        <g transform="translate(52,7)">
+          <circle cx="0" cy="0" r="4.2" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+          <circle cx="0" cy="0" r="1.8" fill="#ffffff"/>
+          <line x1="0" y1="-4.2" x2="0" y2="-6" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="0" y1="4.2" x2="0" y2="6" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="-4.2" y1="0" x2="-6" y2="0" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="4.2" y1="0" x2="6" y2="0" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="-3" y1="-3" x2="-4.2" y2="-4.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="3" y1="3" x2="4.2" y2="4.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="3" y1="-3" x2="4.2" y2="-4.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="-3" y1="3" x2="-4.2" y2="4.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+        <text x="59" y="27" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#ffffff">T</text>
+        <text x="82" y="15" font-family="Georgia,serif" font-size="10.5" fill="rgba(255,255,255,0.7)">research and</text>
+        <g transform="translate(86,25)">
+          <circle cx="0" cy="-4" r="4.5" fill="none" stroke="#6ec46e" stroke-width="1.2"/>
+          <circle cx="0" cy="-4" r="1.9" fill="#6ec46e"/>
+          <line x1="0" y1="-8.5" x2="0" y2="-10.5" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="0" y1="0.5" x2="0" y2="2.5" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="-4.5" y1="-4" x2="-6.5" y2="-4" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="4.5" y1="-4" x2="6.5" y2="-4" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="-3.2" y1="-7.2" x2="-4.5" y2="-8.5" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="3.2" y1="-0.8" x2="4.5" y2="0.5" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="3.2" y1="-7.2" x2="4.5" y2="-8.5" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="-3.2" y1="-0.8" x2="-4.5" y2="0.5" stroke="#6ec46e" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <text x="97" y="26" font-family="Georgia,serif" font-size="10.5" fill="#6ec46e">utsourcing</text>
+      </svg>
+    </div>
+    <div style="text-align:center">
+      <div class="footer-copy">ТОО «E&amp;IT research and outsourcing» · БИН 191140022549</div>
+      <div class="footer-copy" style="margin-top:4px">050005, г. Алматы, ул. Толе би, 286/8, офис 107</div>
+      <div class="footer-copy" style="margin-top:4px">
+        <a href="tel:87073009013" style="color:rgba(255,255,255,0.4);text-decoration:none">8 707 300 9013</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:e.it.outsourcing@gmail.com" style="color:rgba(255,255,255,0.4);text-decoration:none">e.it.outsourcing@gmail.com</a>
+      </div>
+      <div class="footer-copy" style="margin-top:12px">© 2025 E&amp;IT research and outsourcing. Все права защищены.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Условия использования</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+function toggleMenu(){
+  const burger=document.getElementById('burger');
+  const drawer=document.getElementById('nav-drawer');
+  const isOpen=burger.classList.toggle('open');
+  drawer.classList.toggle('open',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+}
+
+function closeMenu(){
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// Close drawer on resize to desktop
+window.addEventListener('resize',()=>{
+  if(window.innerWidth>767) closeMenu();
+});
+</script>
+</body>
+</html>
